@@ -1,0 +1,41 @@
+{
+  "stock": {
+    "pen": 8,
+    "paper": 11,
+    "notebook": 2
+  },
+  "desks": [
+    {
+      "desk": "North",
+      "priority": 2,
+      "needs": {
+        "pen": 6,
+        "paper": 1
+      }
+    },
+    {
+      "desk": "East",
+      "priority": 2,
+      "needs": {
+        "pen": 4,
+        "paper": 4
+      }
+    },
+    {
+      "desk": "West",
+      "priority": 1,
+      "needs": {
+        "pen": 1,
+        "paper": 3,
+        "eraser": 1
+      }
+    },
+    {
+      "desk": "South",
+      "priority": 1,
+      "needs": {
+        "paper": 6
+      }
+    }
+  ]
+}
