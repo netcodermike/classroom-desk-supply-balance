@@ -73,7 +73,8 @@ def analyze(data):
                 line["shortfall"] = line["requested"] - supplied
                 unmet += line["shortfall"]
         balances[item] = {"stock": initial, "delivered": initial - free, "left": free, "unmet": unmet}
-    return {"desks": desks, "balances": balances}
+    return {"restock": {key: row["unmet"] for key, row in balances.items() if row["unmet"]},
+            "desks": desks, "balances": balances}
 
 
 def render(report):
@@ -85,4 +86,5 @@ def render(report):
     rows.extend(("", "Stock recap"))
     for item, row in report["balances"].items():
         rows.append(f'{item:<14} {row["delivered"]} sent  |  {row["left"]} left  |  {row["unmet"]} missing')
+    rows.append(f'Restock: {report["restock"]}')
     return "\n".join(rows)

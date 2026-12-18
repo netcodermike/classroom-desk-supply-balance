@@ -47,3 +47,22 @@ rejects({"stock": {"pen": True}, "desks": [{"desk": "One", "priority": 1, "needs
 rejects({"stock": {}, "desks": [{"desk": "One", "priority": 0, "needs": {}}]})
 
 print("Synthetic sample and edge cases passed.")
+
+root = Path(__file__).resolve().parent
+with TemporaryDirectory() as directory:
+    path = Path(directory) / "case.json"
+    data = json.loads((root / "sample.json").read_text(encoding="utf-8"))
+    data.update({'stock': {'pen': 1}, 'desks': [{'desk': 'A', 'priority': 1, 'needs': {'pen': 2, 'book': 1}}]})
+    path.write_text(json.dumps(data), encoding="utf-8-sig")
+    args = [sys.executable, "app.py"] + [str(path)]
+    text = subprocess.check_output(args, cwd=root, timeout=30)
+    assert b"Restock:" in text
+    args.append("--json")
+    actual = json.loads(subprocess.check_output(args, cwd=root, timeout=30))
+    assert actual["restock"] == {'pen': 1, 'book': 1}, actual
+
+    data.update({'stock': {'pen': -1}})
+    path.write_text(json.dumps(data), encoding="utf-8")
+    bad = subprocess.run(args, cwd=root, capture_output=True, timeout=30)
+    assert bad.returncode == 2 and bad.stderr and not bad.stdout, bad
+print("restock and input validation passed.")
